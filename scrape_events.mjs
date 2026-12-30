@@ -1,8 +1,8 @@
 /**
- * Automatinis Vilniaus renginių rinkėjas ir AI kategorizuotojas („Ką šiandien?“)
- * Reikalavimai: Node.js 20+ (nenaudoja jokių išorinių npm paketų) ir GEMINI_API_KEY
+ * Paprastas Vilniaus renginių rinkėjas iš mzirafos.lt („Ką šiandien?“)
+ * Reikalavimai: Node.js 20+ (be išorinių npm paketų) ir GEMINI_API_KEY
  *
- * Paleidimas lokaliai:
+ * Paleidimas:
  *   GEMINI_API_KEY="tavo-raktas" node scrape_events.mjs
  */
 
@@ -13,35 +13,21 @@ const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 const GEMINI_MODEL = "gemini-2.5-flash";
 const OUTPUT_FILE = path.resolve("events.json");
 
-// Šaltiniai, iš kurių renkame Vilniaus renginius
-const SOURCES = [
-  {
-    name: "mzirafos.lt",
-    url: "https://www.mzirafos.lt/renginiai-vilniuje-kas-vyksta/"
-  },
-  {
-    name: "kakava.lt",
-    url: "https://kakava.lt/renginiai/vilnius"
-  },
-  {
-    name: "bilietai.lt",
-    url: "https://www.bilietai.lt/lit/renginiai/vilnius/"
-  }
-];
+const BASE_URL = "https://www.mzirafos.lt/renginiai-vilniuje-kas-vyksta/";
+const MAX_PAGES = 30;
+const PAGE_DELAY_MS = 400;
 
 const LT_SHORT_MONTHS = [
   "sau.", "vas.", "kov.", "bal.", "geg.", "bir.",
   "lie.", "rgp.", "rgs.", "spl.", "lap.", "gr."
 ];
 
-// Dabartinė data Vilniaus laiko juostoje (YYYY-MM-DD)
 function getVilniusTodayIso() {
   return new Intl.DateTimeFormat("sv-SE", {
     timeZone: "Europe/Vilnius"
   }).format(new Date());
 }
 
-// Paprastas stabilus skaitinis ID pagal pavadinimą ir pirmą datą (kad neišsibarstytų išsaugotos širdelės)
 function createStableId(title, firstDate) {
   const input = `${title.toLowerCase().trim()}|${firstDate}`;
   let hash = 2166136261;
@@ -52,22 +38,14 @@ function createStableId(title, firstDate) {
   return Math.abs(hash % 900000000) + 1000;
 }
 
-// Ištraukiame struktūrizuotus Schema.org JSON-LD renginius (jei svetainė juos pateikia)
-function extractJsonLd(html) {
-  const matches = [...html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
-  const found = [];
-  for (const m of matches) {
-    try {
-      const parsed = JSON.parse(m[1].trim());
-      found.push(parsed);
-    } catch {
-      // Ignoruojame netvarkingą JSON-LD
-    }
-  }
-  return found.length ? JSON.stringify(found).slice(0, 20000) : "";
+function getPageUrl(pageNum) {
+  return pageNum === 1 ? BASE_URL : `${BASE_URL}page/${pageNum}/`;
 }
 
-// Išvalome HTML iki trumpo, AI lengvai skaitomo teksto su nuorodomis
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
 function extractCleanText(html) {
   return html
     .replace(/<script[\s\S]*?<\/script>/gi, " ")
@@ -82,44 +60,33 @@ function extractCleanText(html) {
     .replace(/&quot;/g, '"')
     .replace(/\s+/g, " ")
     .trim()
-    .slice(0, 26000);
+    .slice(0, 35000);
 }
 
-// Parsisiunčiame vieną svetainę su realistiškomis naršyklės antraštėmis
-async function fetchSource(source) {
-  try {
-    const res = await fetch(source.url, {
-      headers: {
-        "User-Agent":
-          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-        "Accept-Language": "lt-LT,lt;q=0.9,en;q=0.7"
-      },
-      signal: AbortSignal.timeout(20000)
-    });
+async function fetchPageHtml(url) {
+  const res = await fetch(url, {
+    headers: {
+      "User-Agent":
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+      "Accept-Language": "lt-LT,lt;q=0.9,en;q=0.7"
+    },
+    signal: AbortSignal.timeout(20000)
+  });
 
-    if (!res.ok) {
-      console.warn(`[${source.name}] HTTP ${res.status} – praleidžiama.`);
-      return null;
-    }
-
-    const html = await res.text();
-    return {
-      ...source,
-      jsonLd: extractJsonLd(html),
-      cleanText: extractCleanText(html)
-    };
-  } catch (err) {
-    console.warn(`[${source.name}] Nepavyko nuskaityti:`, err.message);
+  if (res.status === 404) {
     return null;
   }
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status}`);
+  }
+  return res.text();
 }
 
-// Kviečiame Gemini 2.5 Flash, kad ištrauktų ir suklasifikuotų Vilniaus renginius
-async function extractEventsWithGemini(sourceData, todayIso) {
+async function extractEventsWithGemini(cleanText, pageUrl, todayIso) {
   const prompt = `
 Šiandienos data Vilniuje: ${todayIso}.
-Tavo užduotis – iš žemiau pateikto svetainės "${sourceData.name}" (${sourceData.url}) turinio ištraukti tikrus, artėjančius renginius VILNIUJE (nuo ${todayIso} ir 14 dienų į priekį).
+Ištrauk visus tikrus, artėjančius renginius VILNIUJE (nuo ${todayIso} ir toliau) iš šio "mzirafos.lt" puslapio (${pageUrl}).
 
 Grąžink TIK validų JSON objektą su raktu "events" (masyvas). Kiekvienas renginys PRIVALO turėti šiuos laukus:
 - "title": string (trumpas renginio pavadinimas lietuviškai)
@@ -128,7 +95,7 @@ Grąžink TIK validų JSON objektą su raktu "events" (masyvas). Kiekvienas reng
 - "orbTime": string (pradžios laikas "HH:MM", jei nežinomas – "18:00")
 - "venue": string (vieta ir/arba adresas Vilniuje)
 - "price": string (pvz., "Nemokamai", "Nuo 15 €", arba "Nenurodyta")
-- "url": string (pilna nuoroda į renginį su https://, jei yra; jei nėra – "${sourceData.url}")
+- "url": string (pilna nuoroda į renginį su https://, jei yra; jei nėra – "${pageUrl}")
 - "energy": string[] (1 arba 2 reikšmės TIK iš: "prasiblaskyti", "issikrauti", "suzinoti", "pabuti")
 - "company": string[] (1–3 reikšmės TIK iš: "vienas", "draugai", "vaikai")
 
@@ -140,11 +107,8 @@ Klasifikavimo taisyklės:
 - Jei renginys aiškiai skirtas šeimoms/vaikams, įtrauk "vaikai" į "company".
 - Neprigalvok renginių, kurių nėra tekste. Jei renginių nerandi, grąžink {"events": []}.
 
-JSON-LD DUOMENYS:
-${sourceData.jsonLd || "(nėra)"}
-
 PUSLAPIO TEKSTAS:
-${sourceData.cleanText}
+${cleanText}
 `;
 
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`;
@@ -173,8 +137,7 @@ ${sourceData.cleanText}
   return Array.isArray(parsed.events) ? parsed.events : [];
 }
 
-// Normalizuojame ir suformuojame trūkstamus UI laukus (orbDay, dateText, id)
-function normalizeEvent(raw, sourceUrl, todayIso) {
+function normalizeEvent(raw, fallbackUrl, todayIso) {
   const validEnergy = new Set(["prasiblaskyti", "issikrauti", "suzinoti", "pabuti"]);
   const validCompany = new Set(["vienas", "draugai", "vaikai"]);
 
@@ -201,7 +164,9 @@ function normalizeEvent(raw, sourceUrl, todayIso) {
     ? raw.orbTime.trim().slice(0, 5)
     : "18:00";
 
-  let url = typeof raw.url === "string" && raw.url.startsWith("http") ? raw.url.trim() : sourceUrl;
+  const url = typeof raw.url === "string" && raw.url.startsWith("http")
+    ? raw.url.trim()
+    : fallbackUrl;
 
   return {
     id: createStableId(raw.title, first),
@@ -220,7 +185,6 @@ function normalizeEvent(raw, sourceUrl, todayIso) {
   };
 }
 
-// Nuskaitome esamą events.json, kad išsaugotume dar nepasibaigusius renginius
 async function loadExistingEvents(todayIso) {
   try {
     const raw = await fs.readFile(OUTPUT_FILE, "utf8");
@@ -239,27 +203,76 @@ async function main() {
   }
 
   const todayIso = getVilniusTodayIso();
-  console.log(`Pradedamas renginių atnaujinimas (${todayIso})...`);
+  console.log(`Pradedamas mzirafos.lt rinkimas (${todayIso})...`);
 
   const existingEvents = await loadExistingEvents(todayIso);
-  const fetchedSources = (await Promise.all(SOURCES.map(fetchSource))).filter(Boolean);
-
+  const seenRunIds = new Set();
   const freshEvents = [];
-  for (const src of fetchedSources) {
+  let previousSignature = "";
+
+  for (let page = 1; page <= MAX_PAGES; page++) {
+    const pageUrl = getPageUrl(page);
+    console.log(`Puslapis ${page}: ${pageUrl}`);
+
+    let html;
     try {
-      console.log(`Analizuojamas šaltinis: ${src.name}...`);
-      const extracted = await extractEventsWithGemini(src, todayIso);
-      const normalized = extracted
-        .map(item => normalizeEvent(item, src.url, todayIso))
-        .filter(Boolean);
-      console.log(`[${src.name}] Rasta tinkamų renginių: ${normalized.length}`);
-      freshEvents.push(...normalized);
+      html = await fetchPageHtml(pageUrl);
     } catch (err) {
-      console.warn(`[${src.name}] AI analizės klaida:`, err.message);
+      console.warn(`Sustota ties ${page} psl. (${err.message}).`);
+      break;
+    }
+
+    if (!html) {
+      console.log(`Puslapis ${page} nebeegzistuoja (404) – baigiama.`);
+      break;
+    }
+
+    const cleanText = extractCleanText(html);
+    if (!cleanText) {
+      console.log(`Puslapis ${page} tuščias – baigiama.`);
+      break;
+    }
+
+    const pageSignature = cleanText.slice(0, 1200);
+    if (page > 1 && pageSignature === previousSignature) {
+      console.log(`Puslapis ${page} kartoja ankstesnį turinį – baigiama.`);
+      break;
+    }
+    previousSignature = pageSignature;
+
+    let extracted;
+    try {
+      extracted = await extractEventsWithGemini(cleanText, pageUrl, todayIso);
+    } catch (err) {
+      console.warn(`AI klaida ${page} psl.: ${err.message}`);
+      break;
+    }
+
+    const normalized = extracted
+      .map(item => normalizeEvent(item, pageUrl, todayIso))
+      .filter(Boolean);
+
+    let addedOnPage = 0;
+    for (const ev of normalized) {
+      if (!seenRunIds.has(ev.id)) {
+        seenRunIds.add(ev.id);
+        freshEvents.push(ev);
+        addedOnPage++;
+      }
+    }
+
+    console.log(`  Rasta: ${normalized.length}, naujų šiame rinkime: ${addedOnPage}`);
+
+    if (addedOnPage === 0) {
+      console.log("Naujų renginių šiame puslapyje nebėra – baigiama.");
+      break;
+    }
+
+    if (page < MAX_PAGES) {
+      await sleep(PAGE_DELAY_MS);
     }
   }
 
-  // Sujungiame ir pašaliname dublikatus pagal ID (naujesni duomenys turi pirmenybę)
   const mergedMap = new Map();
   for (const ev of existingEvents) {
     mergedMap.set(ev.id, ev);
