@@ -2,7 +2,7 @@ name: Atnaujinti Vilniaus renginius
 
 on:
   schedule:
-    # Paleidžiama kas valandą (00 min.). Jei norėsi rečiau (pvz. kas 4 val.), pakeisk į '0 */4 * * *'
+    # Paleidžiama kas 12 valandų (00:00 ir 12:00 UTC)
     - cron: '0 */12 * * *'
   workflow_dispatch:
 
@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   scrape-and-update:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
 
     steps:
       - name: Parsisiųsti repozitoriją
