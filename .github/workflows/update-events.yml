@@ -1,0 +1,40 @@
+name: Atnaujinti Vilniaus renginius
+
+on:
+  schedule:
+    # Paleidžiama kas valandą (00 min.). Jei norėsi rečiau (pvz. kas 4 val.), pakeisk į '0 */4 * * *'
+    - cron: '0 */12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scrape-and-update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Parsisiųsti repozitoriją
+        uses: actions/checkout@v4
+
+      - name: Paruošti Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Surinkti ir suklasifikuoti renginius
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scrape_events.mjs
+
+      - name: Išsaugoti atnaujintą events.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add events.json
+          if git diff --staged --quiet; then
+            echo "Naujų pokyčių nėra."
+          else
+            git commit -m "chore: automatiškai atnaujinti Vilniaus renginiai"
+            git push
+          fi
