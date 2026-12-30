@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ką šiandien? · Vilnius</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            cream: '#F6F7FB',
+            ink: '#171923',
+            muted: '#62677A',
+            terracotta: '#E05A47',
+            'terracotta-dark': '#C64533',
+            'terracotta-soft': '#FDE8E4',
+            forest: '#1F7A5C',
+            'forest-soft': '#DFF5EC'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-canvas: #F5F7FB;
+      --ink: #161822;
+      --ink-muted: #64697D;
+      --accent: #E26243;
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.94);
+      --glass-shadow:
+        0 18px 44px -16px rgba(28, 36, 68, 0.12),
+        0 4px 12px -4px rgba(28, 36, 68, 0.05),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.98);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-canvas);
+      color: var(--ink);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 34%, #FFFFFF 0%, #F4F6FA 58%, #EBEEF6 100%);
+    }
+
+    .liquid-blob {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(80px);
+      opacity: 0.55;
+      will-change: transform;
+    }
+    .liquid-blob-1 {
+      width: 360px;
+      height: 360px;
+      right: -90px;
+      top: -40px;
+      background: radial-gradient(circle, rgba(164, 150, 255, 0.28), transparent 72%);
+      animation: blobDriftA 16s ease-in-out infinite;
+    }
+    .liquid-blob-2 {
+      width: 380px;
+      height: 380px;
+      left: -110px;
+      bottom: -80px;
+      background: radial-gradient(circle, rgba(255, 178, 138, 0.28), transparent 72%);
+      animation: blobDriftB 18s ease-in-out infinite;
+    }
+    .liquid-blob-3 {
+      width: 320px;
+      height: 320px;
+      left: 52%;
+      top: 58%;
+      margin-left: -160px;
+      background: radial-gradient(circle, rgba(236, 152, 198, 0.22), transparent 72%);
+      animation: blobDriftA 20s ease-in-out infinite reverse;
+    }
+    @keyframes blobDriftA {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(-24px, 26px) scale(1.06); }
+    }
+    @keyframes blobDriftB {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(26px, -22px) scale(1.05); }
+    }
+
+    .ambient-ring {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 24px rgba(255, 255, 255, 0.5);
+      transform: translate(-50%, -50%);
+      transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.2s ease;
+    }
+
+    .glass-header {
+      background: rgba(248, 249, 252, 0.72);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border-bottom: 1px solid rgba(22, 24, 34, 0.05);
+    }
+
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow:
+        0 6px 18px -8px rgba(28, 36, 68, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    .bubble-circle {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      border-radius: 9999px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #FFFFFF;
+      border: 1.5px solid rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(18px) saturate(170%);
+      -webkit-backdrop-filter: blur(18px) saturate(170%);
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease, filter 0.35s ease;
+      cursor: pointer;
+      isolation: isolate;
+    }
+
+    .bubble-circle::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 2;
+      background:
+        radial-gradient(62% 42% at 32% 16%, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.18) 56%, transparent 78%),
+        radial-gradient(120px circle at var(--mx, 30%) var(--my, 20%), rgba(255, 255, 255, 0.46), transparent 68%);
+      transition: opacity 0.3s ease;
+    }
+
+    .bubble-circle::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        radial-gradient(80% 44% at 50% 98%, rgba(255, 255, 255, 0.52), transparent 68%);
+      box-shadow:
+        inset 0 2px 10px rgba(255, 255, 255, 0.62),
+        inset 0 -10px 22px rgba(255, 255, 255, 0.22);
+    }
+
+    .bubble-circle > * {
+      position: relative;
+      z-index: 3;
+      text-shadow: 0 1px 10px rgba(20, 18, 36, 0.22);
+    }
+
+    .sphere-amber {
+      background:
+        radial-gradient(circle at 30% 22%, #FFD8B3 0%, #EE9462 42%, #D46745 76%, #EE9D73 100%);
+      box-shadow:
+        0 24px 46px -12px rgba(220, 108, 66, 0.48),
+        0 8px 18px -6px rgba(220, 108, 66, 0.26),
+        inset 0 2px 8px rgba(255, 255, 255, 0.85),
+        inset 0 -14px 26px rgba(140, 44, 24, 0.28);
+    }
+    .sphere-iris {
+      background:
+        radial-gradient(circle at 30% 22%, #D8C7FF 0%, #8A6EE8 44%, #6349C8 76%, #9985F2 100%);
+      box-shadow:
+        0 24px 46px -12px rgba(108, 82, 214, 0.46),
+        0 8px 18px -6px rgba(108, 82, 214, 0.25),
+        inset 0 2px 8px rgba(255, 255, 255, 0.85),
+        inset 0 -14px 26px rgba(48, 32, 128, 0.3);
+    }
+    .sphere-rose {
+      background:
+        radial-gradient(circle at 30% 22%, #F5C7E0 0%, #C66D9D 44%, #9E4979 76%, #D27EAD 100%);
+      box-shadow:
+        0 24px 46px -12px rgba(176, 78, 134, 0.44),
+        0 8px 18px -6px rgba(176, 78, 134, 0.24),
+        inset 0 2px 8px rgba(255, 255, 255, 0.82),
+        inset 0 -14px 26px rgba(104, 28, 72, 0.3);
+    }
+    .sphere-teal {
+      background:
+        radial-gradient(circle at 30% 22%, #BEECE6 0%, #58B0AA 44%, #358382 76%, #74C6BE 100%);
+      box-shadow:
+        0 24px 46px -12px rgba(58, 146, 144, 0.42),
+        0 8px 18px -6px rgba(58, 146, 144, 0.22),
+        inset 0 2px 8px rgba(255, 255, 255, 0.85),
+        inset 0 -14px 26px rgba(22, 82, 84, 0.28);
+    }
+
+    .bubble-circle:hover {
+      transform: translateY(-7px) scale(1.055);
+      filter: brightness(1.04);
+    }
+
+    .bubble-circle:active {
+      transform: scale(0.91);
+      transition-duration: 0.14s;
+    }
+
+    .bubble-circle.is-selected {
+      box-shadow:
+        0 0 0 4px rgba(255, 255, 255, 0.92),
+        0 28px 52px -12px rgba(28, 36, 68, 0.34),
+        inset 0 2px 10px rgba(255, 255, 255, 0.95);
+    }
+
+    @keyframes bubbleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .bubble-float {
+      animation: bubbleFloat 6.4s ease-in-out infinite;
+    }
+    .bubble-float:nth-child(2) { animation-delay: -1.8s; }
+    .bubble-float:nth-child(3) { animation-delay: -3.5s; }
+    .bubble-float:nth-child(4) { animation-delay: -4.9s; }
+
+    .date-bubble-sub {
+      display: block;
+      margin-top: 0.2rem;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.2;
+      transition: max-height 0.34s ease, opacity 0.34s ease, margin-top 0.34s ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .date-bubble .date-bubble-sub {
+        max-height: 0;
+        opacity: 0;
+        margin-top: 0;
+        overflow: hidden;
+      }
+      .date-bubble:hover .date-bubble-sub,
+      .date-bubble:focus-visible .date-bubble-sub,
+      .date-bubble.is-selected .date-bubble-sub {
+        max-height: 28px;
+        opacity: 1;
+        margin-top: 0.2rem;
+      }
+    }
+
+    .constellation-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      margin: 0 auto;
+    }
+    @media (min-width: 640px) {
+      .constellation-wrap {
+        max-width: 470px;
+      }
+    }
+
+    .constellation-orbit-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .constellation-3 {
+      position: relative;
+      z-index: 1;
+      height: 360px;
+    }
+    .constellation-3 .c-slot-0 {
+      position: absolute;
+      left: 2%;
+      top: 78px;
+      width: 162px;
+    }
+    .constellation-3 .c-slot-1 {
+      position: absolute;
+      right: 3%;
+      top: 2px;
+      width: 146px;
+    }
+    .constellation-3 .c-slot-2 {
+      position: absolute;
+      right: 11%;
+      bottom: 8px;
+      width: 140px;
+    }
+    @media (min-width: 640px) {
+      .constellation-3 {
+        height: 400px;
+      }
+      .constellation-3 .c-slot-0 {
+        left: 3%;
+        top: 86px;
+        width: 184px;
+      }
+      .constellation-3 .c-slot-1 {
+        right: 4%;
+        top: 4px;
+        width: 166px;
+      }
+      .constellation-3 .c-slot-2 {
+        right: 12%;
+        bottom: 6px;
+        width: 158px;
+      }
+    }
+
+    .constellation-4 {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 154px));
+      justify-content: center;
+      column-gap: 1.15rem;
+      row-gap: 0.9rem;
+      padding-top: 6px;
+      padding-bottom: 14px;
+    }
+    .constellation-4 .c4-offset-down {
+      margin-top: 24px;
+    }
+    .constellation-4 .c4-offset-up {
+      margin-top: -12px;
+    }
+    @media (min-width: 640px) {
+      .constellation-4 {
+        grid-template-columns: repeat(2, minmax(0, 174px));
+        column-gap: 1.6rem;
+        row-gap: 1.1rem;
+      }
+    }
+
+    .step-bloom-in {
+      animation: stepBloomIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .step-fade-out {
+      animation: stepFadeOut 0.42s cubic-bezier(0.4, 0, 1, 1) both;
+      pointer-events: none;
+    }
+    @keyframes stepBloomIn {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.93);
+        filter: blur(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+    @keyframes stepFadeOut {
+      from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+      to {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.94);
+        filter: blur(8px);
+      }
+    }
+
+    .flying-orb {
+      position: fixed;
+      z-index: 90;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.78);
+      color: #FFFFFF;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 700;
+      text-shadow: 0 1px 8px rgba(20, 18, 36, 0.24);
+      will-change: transform, opacity, width, height;
+    }
+
+    .merge-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .merge-core {
+      position: relative;
+      width: 118px;
+      height: 118px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 24%, #FFFFFF 0%, #D9CBFF 42%, #EA8E6A 82%, #C96B9D 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 0 68px 20px rgba(138, 110, 232, 0.34),
+        0 0 40px 10px rgba(238, 148, 98, 0.28),
+        inset 0 2px 12px rgba(255, 255, 255, 0.95);
+      transform: scale(0.2);
+      opacity: 0;
+    }
+
+    .merge-ripple {
+      position: absolute;
+      width: 118px;
+      height: 118px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(138, 110, 232, 0.42);
+      box-shadow: 0 0 24px rgba(238, 148, 98, 0.34);
+      opacity: 0;
+      transform: scale(0.8);
+    }
+
+    .event-row {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      padding-left: 34px;
+    }
+    @media (min-width: 640px) {
+      .event-row {
+        padding-left: 42px;
+      }
+    }
+
+    .card-orb-dock {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 68px;
+      height: 68px;
+      border-radius: 9999px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #FFFFFF;
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
+      text-shadow: 0 1px 6px rgba(20, 18, 36, 0.22);
+      will-change: transform, opacity;
+      overflow: hidden;
+    }
+    .card-orb-dock::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(64% 40% at 32% 16%, rgba(255, 255, 255, 0.72), transparent 72%);
+    }
+    @media (min-width: 640px) {
+      .card-orb-dock {
+        width: 80px;
+        height: 80px;
+      }
+    }
+
+    .orb-tint-pabuti {
+      background: radial-gradient(circle at 30% 22%, #D8C7FF 0%, #8A6EE8 48%, #6349C8 86%);
+      box-shadow: 0 14px 28px -8px rgba(108, 82, 214, 0.42), inset 0 2px 6px rgba(255, 255, 255, 0.8);
+    }
+    .orb-tint-prasiblaskyti {
+      background: radial-gradient(circle at 30% 22%, #FFD8B3 0%, #EE9462 48%, #D46745 86%);
+      box-shadow: 0 14px 28px -8px rgba(220, 108, 66, 0.42), inset 0 2px 6px rgba(255, 255, 255, 0.8);
+    }
+    .orb-tint-issikrauti {
+      background: radial-gradient(circle at 30% 22%, #F5C7E0 0%, #C66D9D 48%, #9E4979 86%);
+      box-shadow: 0 14px 28px -8px rgba(176, 78, 134, 0.42), inset 0 2px 6px rgba(255, 255, 255, 0.8);
+    }
+    .orb-tint-suzinoti {
+      background: radial-gradient(circle at 30% 22%, #BEECE6 0%, #58B0AA 48%, #358382 86%);
+      box-shadow: 0 14px 28px -8px rgba(58, 146, 144, 0.4), inset 0 2px 6px rgba(255, 255, 255, 0.8);
+    }
+
+    .glass-event-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      border-radius: 1.75rem;
+      padding: 1.25rem 1.25rem 1.25rem 3.15rem;
+      background: var(--glass-bg);
+      backdrop-filter: blur(26px) saturate(175%);
+      -webkit-backdrop-filter: blur(26px) saturate(175%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      transform-origin: left center;
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.32s ease, border-color 0.32s ease;
+    }
+    @media (min-width: 640px) {
+      .glass-event-card {
+        padding: 1.45rem 1.6rem 1.45rem 3.8rem;
+      }
+    }
+
+    .glass-event-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 1);
+      box-shadow:
+        0 28px 56px -18px rgba(42, 52, 92, 0.18),
+        inset 0 1px 2px rgba(255, 255, 255, 1);
+    }
+
+    .event-row.is-preparing .card-orb-dock,
+    .event-row.is-preparing .glass-event-card {
+      opacity: 0;
+    }
+
+    .event-row.is-preparing .glass-event-card {
+      transform: scaleX(0.84) translateX(-16px);
+    }
+
+    .event-row.is-bloomed .card-orb-dock {
+      opacity: 1;
+      transition: opacity 0.28s ease;
+    }
+
+    .event-row.is-bloomed .glass-event-card {
+      opacity: 1;
+      transform: scaleX(1) translateX(0);
+      transition: transform 0.78s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.56s ease;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="liquid-blob liquid-blob-1"></div>
+    <div class="liquid-blob liquid-blob-2"></div>
+    <div class="liquid-blob liquid-blob-3"></div>
+    <div class="ambient-ring" id="ring1" style="width: 320px; height: 320px;"></div>
+    <div class="ambient-ring" id="ring2" style="width: 520px; height: 520px;"></div>
+    <div class="ambient-ring" id="ring3" style="width: 760px; height: 760px;"></div>
+  </div>
+
+  <header class="glass-header sticky top-0 z-40">
+    <div class="max-w-xl mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <button
+          type="button"
+          id="backBtn"
+          class="hidden shrink-0 w-9 h-9 sm:w-auto sm:h-auto sm:px-3 sm:py-1.5 rounded-full inline-flex items-center justify-center gap-1 text-sm font-semibold text-ink glass-pill hover:border-terracotta/40 transition-all"
+          aria-label="Atgal"
+        >
+          <span aria-hidden="true">←</span>
+          <span class="hidden sm:inline">Atgal</span>
+        </button>
+
+        <button type="button" id="brandReset" class="flex items-baseline gap-1.5 min-w-0 text-left">
+          <span class="font-serif text-lg sm:text-xl font-bold tracking-tight text-ink whitespace-nowrap">
+            Ką šiandien?
+          </span>
+          <span class="text-xs font-medium text-terracotta hidden sm:inline">· Vilnius</span>
+        </button>
+      </div>
+
+      <button
+        type="button"
+        id="savedToggleBtn"
+        class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold glass-pill text-ink hover:border-terracotta/40 transition-all"
+        aria-label="Išsaugoti renginiai"
+      >
+        <svg class="w-4 h-4 text-terracotta" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
+        </svg>
+        <span class="hidden sm:inline">Išsaugoti</span>
+        <span
+          id="savedBadge"
+          class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-xs font-bold bg-terracotta-soft text-terracotta"
+        >0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="relative z-10 w-full max-w-xl mx-auto px-4 pt-3 pb-10 sm:py-8 flex flex-col min-h-[calc(100vh-58px)]">
+
+    <div id="selectionTrailWrap" class="w-full mb-4 hidden">
+      <div id="selection-trail" class="flex items-center justify-start sm:justify-center gap-1.5 overflow-x-auto no-scrollbar py-1 min-h-[34px]"></div>
+    </div>
+
+    <section id="wizardStage" class="flex-1 flex flex-col justify-center">
+      <div id="stepDots" class="flex items-center justify-center gap-2 mb-8" aria-hidden="true">
+        <span class="w-6 h-1.5 rounded-full bg-terracotta transition-all" data-dot="1"></span>
+        <span class="w-2 h-1.5 rounded-full bg-ink/15 transition-all" data-dot="2"></span>
+        <span class="w-2 h-1.5 rounded-full bg-ink/15 transition-all" data-dot="3"></span>
+      </div>
+
+      <div id="wizardContent" class="w-full"></div>
+    </section>
+
+    <section id="resultsStage" class="hidden w-full pb-12">
+      <div class="flex items-baseline justify-between gap-3 mb-6 px-1">
+        <h2 id="resultsTitle" class="font-serif text-3xl sm:text-4xl font-bold text-ink">
+          Rasta tau
+        </h2>
+        <div class="flex items-center gap-3">
+          <span id="resultsCount" class="text-sm font-semibold text-muted"></span>
+          <button
+            type="button"
+            id="restartBtn"
+            class="px-3 py-1.5 rounded-full text-xs font-semibold text-muted hover:text-ink glass-pill transition-colors"
+          >
+            Pradėti iš naujo
+          </button>
+        </div>
+      </div>
+
+      <div id="eventsList" class="space-y-5"></div>
+    </section>
+
+  </main>
+
+  <div id="mergeOverlay" class="merge-overlay hidden" aria-hidden="true">
+    <div id="mergeRipple" class="merge-ripple"></div>
+    <div id="mergeCore" class="merge-core"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. Dynamic Lithuanian Date Windows (new Date())
+    // =========================================================================
+    const LT_SHORT_MONTHS = [
+      "sau.", "vas.", "kov.", "bal.", "geg.", "bir.",
+      "lie.", "rgp.", "rgs.", "spl.", "lap.", "gr."
+    ];
+
+    function pad2(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    function toIsoDate(d) {
+      return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+    }
+
+    function addDays(baseDate, days) {
+      const d = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate());
+      d.setDate(d.getDate() + days);
+      return d;
+    }
+
+    function formatShortDate(d) {
+      return `${LT_SHORT_MONTHS[d.getMonth()]} ${d.getDate()}`;
+    }
+
+    function formatRange(start, end) {
+      if (start.getMonth() === end.getMonth()) {
+        return `${LT_SHORT_MONTHS[start.getMonth()]} ${start.getDate()}–${end.getDate()}`;
+      }
+      return `${formatShortDate(start)}–${formatShortDate(end)}`;
+    }
+
+    function buildDateWindows() {
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const dow = today.getDay();
+
+      let fridayOffset;
+      if (dow === 0) fridayOffset = -2;
+      else if (dow === 6) fridayOffset = -1;
+      else fridayOffset = 5 - dow;
+
+      const thisFri = addDays(today, fridayOffset);
+      const thisSat = addDays(thisFri, 1);
+      const thisSun = addDays(thisFri, 2);
+
+      const nextFri = addDays(thisFri, 7);
+      const nextSat = addDays(thisFri, 8);
+      const nextSun = addDays(thisFri, 9);
+
+      return {
+        today: {
+          key: "today",
+          label: "Šiandien",
+          subtitle: formatShortDate(today),
+          isoDates: [toIsoDate(today)]
+        },
+        thisWeekend: {
+          key: "thisWeekend",
+          label: "Šį savaitgalį",
+          subtitle: formatRange(thisFri, thisSun),
+          isoDates: [toIsoDate(thisFri), toIsoDate(thisSat), toIsoDate(thisSun)]
+        },
+        nextWeekend: {
+          key: "nextWeekend",
+          label: "Kitą savaitgalį",
+          subtitle: formatRange(nextFri, nextSun),
+          isoDates: [toIsoDate(nextFri), toIsoDate(nextSat), toIsoDate(nextSun)]
+        }
+      };
+    }
+
+    const DATE_WINDOWS = buildDateWindows();
+
+    // =========================================================================
+    // 2. Dynamic Events Loader (events.json) + Fallback Vilnius Events
+    // =========================================================================
+    const FALLBACK_EVENTS = [
+      {
+        id: 1,
+        title: "„DEO GRACIAS“",
+        description: "Choro „Jauna muzika“ kalėdinis koncertas.",
+        dates: ["2026-12-26"],
+        dateText: "gr. 26 d.",
+        orbDay: "26 d.",
+        orbTime: "16:00",
+        timeText: "16:00",
+        venue: "Vilniaus Šv. Kotrynos bažnyčia (Vilniaus g. 30)",
+        price: "Nenurodyta",
+        energy: ["pabuti"],
+        company: ["vienas", "draugai"]
+      },
+      {
+        id: 2,
+        title: "„Viešpaties gimimas“",
+        description: "Dainius Sverdiolas, vargonai.",
+        dates: ["2026-12-26"],
+        dateText: "gr. 26 d.",
+        orbDay: "26 d.",
+        orbTime: "18:00",
+        timeText: "18:00",
+        venue: "Fortepijonų salonas „Organum“ (Savanorių pr. 1)",
+        price: "Nemokamai",
+        energy: ["pabuti"],
+        company: ["vienas", "draugai"]
+      },
+      {
+        id: 3,
+        title: "„Saulės Kliošas: kasdienybės stebuklai“",
+        description: "Koncertas klube.",
+        dates: ["2026-12-26"],
+        dateText: "gr. 26 d.",
+        orbDay: "26 d.",
+        orbTime: "16:00",
+        timeText: "16:00",
+        venue: "Jazz Cellar 11 (Aušros Vartų g. 11)",
+        price: "Nenurodyta",
+        energy: ["prasiblaskyti"],
+        company: ["draugai"]
+      },
+      {
+        id: 4,
+        title: "„Kambariokai: Kalėdos“",
+        description: "Vakaro koncertas menų fabrike.",
+        dates: ["2026-12-26"],
+        dateText: "gr. 26 d.",
+        orbDay: "26 d.",
+        orbTime: "20:00",
+        timeText: "20:00",
+        venue: "Menų fabrikas „Loftas“ (Švitrigailos g. 29)",
+        price: "Nuo 23 €",
+        energy: ["issikrauti"],
+        company: ["draugai"]
+      },
+      {
+        id: 5,
+        title: "„VIENAT“",
+        description: "Šokio spektaklis (rež. ir choreogr. Agnija Šeiko).",
+        dates: ["2026-12-27"],
+        dateText: "gr. 27 d.",
+        orbDay: "27 d.",
+        orbTime: "17:00",
+        timeText: "17:00",
+        venue: "Vilniaus senasis teatras (J. Basanavičiaus g. 13)",
+        price: "Nenurodyta",
+        energy: ["pabuti"],
+        company: ["vienas", "draugai"]
+      },
+      {
+        id: 6,
+        title: "Grupinė paroda „RYŠY“",
+        description: "Šiuolaikinio meno paroda (16 menininkų).",
+        dates: ["2026-12-26", "2026-12-27"],
+        dateText: "gr. 26–27 d.",
+        orbDay: "26–27",
+        orbTime: "12:00",
+        timeText: "12:00–16:00",
+        venue: "Vilniaus vaikų ir jaunimo meno galerija (Vilniaus g. 39)",
+        price: "Nenurodyta",
+        energy: ["pabuti"],
+        company: ["vienas", "draugai"]
+      },
+      {
+        id: 7,
+        title: "„Per negandas ir spindesį: Vilniaus miesto teatrui – 240“",
+        description: "Istorinė muziejinė paroda.",
+        dates: ["2026-12-27"],
+        dateText: "gr. 27 d.",
+        orbDay: "27 d.",
+        orbTime: "10:00",
+        timeText: "10:00–16:00",
+        venue: "Lietuvos teatro, muzikos ir kino muziejus (Vilniaus g. 41)",
+        price: "Nemokamai (tikėtina)",
+        energy: ["pabuti"],
+        company: ["vienas", "draugai"]
+      },
+      {
+        id: 8,
+        title: "„Kai istorija kvepia marcipanais“",
+        description: "Patirtinė ekskursija rūsiuose.",
+        dates: ["2026-12-26"],
+        dateText: "gr. 26 d.",
+        orbDay: "26 d.",
+        orbTime: "13:00",
+        timeText: "13:00",
+        venue: "LNM Signatarų namai (Pilies g. 26)",
+        price: "~6 €",
+        energy: ["suzinoti"],
+        company: ["vienas", "draugai", "vaikai"]
+      },
+      {
+        id: 9,
+        title: "„Nerealios Vilniaus kiemelių istorijos“",
+        description: "Ekskursija po miestą.",
+        dates: ["2026-12-26"],
+        dateText: "gr. 26 d.",
+        orbDay: "26 d.",
+        orbTime: "11:00",
+        timeText: "11:00",
+        venue: "Susitikimo vieta prie Aušros vartų",
+        price: "Nuo 20 €",
+        energy: ["suzinoti"],
+        company: ["vienas", "draugai"]
+      },
+      {
+        id: 10,
+        title: "„Kaip Geležinis vilkas Kalėdų nepavogė!“",
+        description: "Interaktyvios kūrybinės dirbtuvės.",
+        dates: ["2026-12-26"],
+        dateText: "gr. 26 d.",
+        orbDay: "26 d.",
+        orbTime: "12:00",
+        timeText: "12:00–15:00",
+        venue: "LNM Gedimino pilies bokštas (Arsenalo g. 5)",
+        price: "Nenurodyta",
+        energy: ["suzinoti"],
+        company: ["vaikai"]
+      }
+    ];
+
+    let EVENTS = [...FALLBACK_EVENTS];
+
+    async function loadLiveEvents() {
+      try {
+        const res = await fetch("./events.json", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        const loaded = Array.isArray(data) ? data : (Array.isArray(data.events) ? data.events : []);
+        if (loaded.length > 0) {
+          EVENTS = loaded;
+          if (state.view === "results" || state.view === "saved") {
+            renderResultsList(false);
+          }
+        }
+      } catch (err) {
+        // Offline / preview mode: keep built-in FALLBACK_EVENTS
+      }
+    }
+
+    const ENERGY_OPTIONS = [
+      { key: "prasiblaskyti", label: "Prasiblaškyti" },
+      { key: "issikrauti", label: "Išsikrauti" },
+      { key: "suzinoti", label: "Sužinoti ar kažką padaryti" },
+      { key: "pabuti", label: "Pabūti ir stebėti" }
+    ];
+
+    const COMPANY_OPTIONS = [
+      { key: "vienas", label: "Vienas" },
+      { key: "draugai", label: "Su antra puse ar draugais" },
+      { key: "vaikai", label: "Su vaikais" }
+    ];
+
+    const ENERGY_LABEL_MAP = Object.fromEntries(ENERGY_OPTIONS.map(o => [o.key, o.label]));
+    const COMPANY_LABEL_MAP = Object.fromEntries(COMPANY_OPTIONS.map(o => [o.key, o.label]));
+
+    const STORAGE_KEY = "kaSiandienSavedEvents_v3";
+
+    const state = {
+      view: "wizard", // 'wizard' | 'results' | 'saved'
+      step: 1,        // 1 | 2 | 3
+      dateKey: null,
+      energy: null,   // key | 'all'
+      company: null,
+      savedIds: loadSavedIds(),
+      isAnimating: false
+    };
+
+    function loadSavedIds() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function persistSavedIds() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.savedIds));
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    function toggleSave(eventId) {
+      const idx = state.savedIds.indexOf(eventId);
+      if (idx === -1) state.savedIds.push(eventId);
+      else state.savedIds.splice(idx, 1);
+      persistSavedIds();
+      updateHeader();
+      if (state.view === "results" || state.view === "saved") {
+        renderResultsList(false);
+      }
+    }
+
+    function getFilteredEvents() {
+      if (state.view === "saved") {
+        return EVENTS.filter(ev => state.savedIds.includes(ev.id));
+      }
+      const win = DATE_WINDOWS[state.dateKey];
+      if (!win) return [];
+
+      return EVENTS.filter(ev => {
+        const matchesDate = ev.dates.some(d => win.isoDates.includes(d));
+        if (!matchesDate) return false;
+
+        const matchesEnergy = !state.energy || state.energy === "all" || ev.energy.includes(state.energy);
+        if (!matchesEnergy) return false;
+
+        const matchesCompany = !state.company || ev.company.includes(state.company);
+        if (!matchesCompany) return false;
+
+        return true;
+      });
+    }
+
+    function getOrbTintClass(energyList) {
+      const first = Array.isArray(energyList) ? energyList[0] : energyList;
+      if (first === "prasiblaskyti") return "orb-tint-prasiblaskyti";
+      if (first === "issikrauti") return "orb-tint-issikrauti";
+      if (first === "suzinoti") return "orb-tint-suzinoti";
+      return "orb-tint-pabuti";
+    }
+
+    function updateRings() {
+      const scale = state.view === "wizard" ? 1 + (state.step - 1) * 0.08 : 1.24;
+      const r1 = document.getElementById("ring1");
+      const r2 = document.getElementById("ring2");
+      const r3 = document.getElementById("ring3");
+      if (r1) r1.style.transform = `translate(-50%, -50%) scale(${scale})`;
+      if (r2) r2.style.transform = `translate(-50%, -50%) scale(${scale * 1.04})`;
+      if (r3) r3.style.transform = `translate(-50%, -50%) scale(${scale * 1.08})`;
+    }
+
+    function updateHeader() {
+      const backBtn = document.getElementById("backBtn");
+      const savedBadge = document.getElementById("savedBadge");
+      const savedToggleBtn = document.getElementById("savedToggleBtn");
+      savedBadge.textContent = String(state.savedIds.length);
+
+      const showBack = state.view === "saved" || state.view === "results" || state.step > 1;
+      backBtn.classList.toggle("hidden", !showBack);
+
+      if (state.view === "saved") {
+        savedToggleBtn.classList.add("border-terracotta", "text-terracotta");
+      } else {
+        savedToggleBtn.classList.remove("border-terracotta", "text-terracotta");
+      }
+    }
+
+    function updateDots() {
+      document.querySelectorAll("#stepDots [data-dot]").forEach(dot => {
+        const num = Number(dot.getAttribute("data-dot"));
+        if (num === state.step) {
+          dot.className = "w-7 h-1.5 rounded-full bg-terracotta shadow-[0_0_12px_rgba(224,90,71,0.65)] transition-all";
+        } else if (num < state.step) {
+          dot.className = "w-2 h-1.5 rounded-full bg-terracotta/45 transition-all";
+        } else {
+          dot.className = "w-2 h-1.5 rounded-full bg-ink/15 transition-all";
+        }
+      });
+    }
+
+    function renderSelectionTrail(hiddenStep = null) {
+      const wrap = document.getElementById("selectionTrailWrap");
+      const trail = document.getElementById("selection-trail");
+      trail.innerHTML = "";
+
+      if (state.view === "saved") {
+        wrap.classList.add("hidden");
+        return;
+      }
+
+      const items = [];
+      if (state.dateKey) {
+        const w = DATE_WINDOWS[state.dateKey];
+        items.push({ step: 1, label: `${w.label} · ${w.subtitle}` });
+      }
+      if (state.energy) {
+        items.push({ step: 2, label: state.energy === "all" ? "Visi tinka" : ENERGY_LABEL_MAP[state.energy] });
+      }
+      if (state.company) {
+        items.push({ step: 3, label: COMPANY_LABEL_MAP[state.company] });
+      }
+
+      if (items.length === 0) {
+        wrap.classList.add("hidden");
+        return;
+      }
+
+      wrap.classList.remove("hidden");
+
+      items.forEach(item => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("data-trail-step", String(item.step));
+        btn.textContent = item.label;
+        btn.className = "shrink-0 whitespace-nowrap glass-pill px-3 py-1 rounded-full text-xs font-semibold text-ink hover:border-terracotta hover:text-terracotta transition-all";
+        if (hiddenStep === item.step) {
+          btn.style.opacity = "0";
+        }
+        btn.addEventListener("click", () => {
+          if (state.isAnimating) return;
+          state.view = "wizard";
+          state.step = item.step;
+          if (item.step === 1) {
+            state.energy = null;
+            state.company = null;
+          } else if (item.step === 2) {
+            state.company = null;
+          }
+          render(true);
+        });
+        trail.appendChild(btn);
+      });
+    }
+
+    // =========================================================================
+    // 3. Curved Planetary Arc Flight (~1050ms) to #selection-trail
+    // =========================================================================
+    function flyBubbleToTrail(sourceEl, label, stepNum, sphereClass, onAdvanceStart) {
+      state.isAnimating = true;
+      const startRect = sourceEl.getBoundingClientRect();
+
+      renderSelectionTrail(stepNum);
+      const targetPill = document.querySelector(`#selection-trail [data-trail-step="${stepNum}"]`);
+      const targetRect = targetPill
+        ? targetPill.getBoundingClientRect()
+        : { left: window.innerWidth / 2 - 48, top: 76, width: 96, height: 32 };
+
+      const clone = document.createElement("div");
+      clone.className = `flying-orb ${sphereClass || "sphere-amber"}`;
+      clone.textContent = label;
+      clone.style.width = `${startRect.width}px`;
+      clone.style.height = `${startRect.height}px`;
+      clone.style.left = `${startRect.left}px`;
+      clone.style.top = `${startRect.top}px`;
+      clone.style.fontSize = startRect.width > 110 ? "15px" : "13px";
+      clone.style.padding = "8px";
+      document.body.appendChild(clone);
+
+      const startX = startRect.left + startRect.width / 2;
+      const startY = startRect.top + startRect.height / 2;
+      const endX = targetRect.left + targetRect.width / 2;
+      const endY = targetRect.top + targetRect.height / 2;
+
+      const dx = endX - startX;
+      const dy = endY - startY;
+      const arcLiftX = (dx >= 0 ? -1 : 1) * Math.min(56, Math.abs(dx) * 0.28 + 26);
+      const endScale = Math.max(0.26, Math.min(0.44, targetRect.height / startRect.height));
+
+      const wizardContent = document.getElementById("wizardContent");
+      wizardContent.classList.remove("step-bloom-in");
+      wizardContent.classList.add("step-fade-out");
+
+      setTimeout(() => {
+        if (onAdvanceStart) onAdvanceStart();
+      }, 280);
+
+      const anim = clone.animate(
+        [
+          { transform: "translate(0px, 0px) scale(1)", opacity: 1 },
+          {
+            transform: `translate(${dx * 0.45 + arcLiftX}px, ${dy * 0.35 - 42}px) scale(${(1 + endScale) * 0.56})`,
+            opacity: 0.96,
+            offset: 0.52
+          },
+          { transform: `translate(${dx}px, ${dy}px) scale(${endScale})`, opacity: 0.18 }
+        ],
+        {
+          duration: 1050,
+          easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+          fill: "forwards"
+        }
+      );
+
+      anim.onfinish = () => {
+        clone.remove();
+        if (targetPill) {
+          targetPill.style.transition = "opacity 0.35s ease, transform 0.35s ease";
+          targetPill.style.opacity = "1";
+        }
+        state.isAnimating = false;
+      };
+    }
+
+    // =========================================================================
+    // 4. Final 3-Bubble Merge Burst into N Card Left-Edge Orbs
+    // =========================================================================
+    function runMergeBurstToResults(lastSourceEl) {
+      state.isAnimating = true;
+      const wizardContent = document.getElementById("wizardContent");
+      wizardContent.classList.remove("step-bloom-in");
+      wizardContent.classList.add("step-fade-out");
+
+      renderSelectionTrail();
+      const pill1 = document.querySelector('#selection-trail [data-trail-step="1"]');
+      const pill2 = document.querySelector('#selection-trail [data-trail-step="2"]');
+      const sourceRects = [
+        pill1 ? pill1.getBoundingClientRect() : null,
+        pill2 ? pill2.getBoundingClientRect() : null,
+        lastSourceEl ? lastSourceEl.getBoundingClientRect() : null
+      ];
+
+      const labels = [
+        DATE_WINDOWS[state.dateKey]?.label || "",
+        state.energy === "all" ? "Visi tinka" : (ENERGY_LABEL_MAP[state.energy] || ""),
+        COMPANY_LABEL_MAP[state.company] || ""
+      ];
+      const gatherThemes = ["sphere-amber", "sphere-iris", "sphere-rose"];
+
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight / 2;
+
+      const overlay = document.getElementById("mergeOverlay");
+      const core = document.getElementById("mergeCore");
+      const ripple = document.getElementById("mergeRipple");
+      overlay.classList.remove("hidden");
+
+      const gatherOrbs = sourceRects.map((rect, i) => {
+        const orb = document.createElement("div");
+        orb.className = `flying-orb ${gatherThemes[i]}`;
+        const size = i === 2 ? 86 : 76;
+        orb.style.width = `${size}px`;
+        orb.style.height = `${size}px`;
+        orb.style.fontSize = "11px";
+        orb.style.padding = "6px";
+        orb.textContent = labels[i];
+        const sx = rect ? rect.left + rect.width / 2 - size / 2 : cx - size / 2;
+        const sy = rect ? rect.top + rect.height / 2 - size / 2 : cy - size / 2;
+        orb.style.left = `${sx}px`;
+        orb.style.top = `${sy}px`;
+        document.body.appendChild(orb);
+
+        const angle = (i * 2 * Math.PI) / 3 - Math.PI / 2;
+        const orbitR = 64;
+        const ox = cx + Math.cos(angle) * orbitR - size / 2 - sx;
+        const oy = cy + Math.sin(angle) * orbitR - size / 2 - sy;
+
+        const swirlAngle = angle + Math.PI * 1.15;
+        const swx = cx + Math.cos(swirlAngle) * 30 - size / 2 - sx;
+        const swy = cy + Math.sin(swirlAngle) * 30 - size / 2 - sy;
+
+        const tx = cx - size / 2 - sx;
+        const ty = cy - size / 2 - sy;
+
+        orb.animate(
+          [
+            { transform: "translate(0px, 0px) scale(0.95)", opacity: 0.95 },
+            { transform: `translate(${ox}px, ${oy}px) scale(1.02)`, opacity: 1, offset: 0.45 },
+            { transform: `translate(${swx}px, ${swy}px) scale(0.88)`, opacity: 1, offset: 0.78 },
+            { transform: `translate(${tx}px, ${ty}px) scale(0.28)`, opacity: 0 }
+          ],
+          {
+            duration: 1500,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            fill: "forwards"
+          }
+        );
+
+        return orb;
+      });
+
+      setTimeout(() => {
+        core.animate(
+          [
+            { transform: "scale(0.2)", opacity: 0 },
+            { transform: "scale(1.2)", opacity: 1, offset: 0.65 },
+            { transform: "scale(0.96)", opacity: 0.95 }
+          ],
+          { duration: 580, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" }
+        );
+      }, 980);
+
+      setTimeout(() => {
+        gatherOrbs.forEach(o => o.remove());
+
+        state.view = "results";
+        updateHeader();
+        updateRings();
+        document.getElementById("wizardStage").classList.add("hidden");
+        document.getElementById("resultsStage").classList.remove("hidden");
+
+        const items = getFilteredEvents();
+        renderResultsList(items.length > 0);
+
+        ripple.animate(
+          [
+            { transform: "scale(0.75)", opacity: 0.88 },
+            { transform: "scale(3.1)", opacity: 0 }
+          ],
+          { duration: 920, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" }
+        );
+
+        core.animate(
+          [
+            { transform: "scale(1.12)", opacity: 1 },
+            { transform: "scale(0.18)", opacity: 0 }
+          ],
+          { duration: 480, easing: "ease-in", fill: "forwards" }
+        );
+
+        if (items.length === 0) {
+          setTimeout(() => {
+            overlay.classList.add("hidden");
+            state.isAnimating = false;
+          }, 760);
+          return;
+        }
+
+        const rows = Array.from(document.querySelectorAll("#eventsList .event-row"));
+        rows.forEach((row, idx) => {
+          const dock = row.querySelector(".card-orb-dock");
+          const ev = items[idx];
+          if (!dock || !ev) return;
+
+          const dockRect = dock.getBoundingClientRect();
+          const size = dockRect.width;
+
+          const burstOrb = document.createElement("div");
+          burstOrb.className = `flying-orb ${getOrbTintClass(ev.energy)}`;
+          burstOrb.style.width = `${size}px`;
+          burstOrb.style.height = `${size}px`;
+          burstOrb.style.left = `${cx - size / 2}px`;
+          burstOrb.style.top = `${cy - size / 2}px`;
+          burstOrb.style.fontSize = "11px";
+          burstOrb.innerHTML = `<span class="text-[11px] font-bold leading-none text-white">${ev.orbTime}</span>`;
+          document.body.appendChild(burstOrb);
+
+          const targetX = dockRect.left + dockRect.width / 2;
+          const targetY = dockRect.top + dockRect.height / 2;
+          const dx = targetX - cx;
+          const dy = targetY - cy;
+
+          const curveX = (idx % 2 === 0 ? -1 : 1) * (38 + idx * 7);
+          const delay = idx * 125;
+
+          const bAnim = burstOrb.animate(
+            [
+              { transform: "translate(0px, 0px) scale(0.32)", opacity: 0.92 },
+              {
+                transform: `translate(${dx * 0.45 + curveX}px, ${dy * 0.35 - 28}px) scale(0.84)`,
+                opacity: 1,
+                offset: 0.55
+              },
+              { transform: `translate(${dx}px, ${dy}px) scale(1)`, opacity: 1 }
+            ],
+            {
+              duration: 860,
+              delay,
+              easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+              fill: "forwards"
+            }
+          );
+
+          bAnim.onfinish = () => {
+            burstOrb.remove();
+            row.classList.remove("is-preparing");
+            row.classList.add("is-bloomed");
+            if (idx === rows.length - 1) {
+              overlay.classList.add("hidden");
+              state.isAnimating = false;
+            }
+          };
+        });
+      }, 1520);
+    }
+
+    // =========================================================================
+    // 5. Render Wizard Steps
+    // =========================================================================
+    function attachLiquidGlassSheen(container) {
+      container.querySelectorAll(".bubble-circle").forEach(btn => {
+        btn.addEventListener("pointermove", (e) => {
+          const rect = btn.getBoundingClientRect();
+          const x = ((e.clientX - rect.left) / rect.width) * 100;
+          const y = ((e.clientY - rect.top) / rect.height) * 100;
+          btn.style.setProperty("--mx", `${x.toFixed(1)}%`);
+          btn.style.setProperty("--my", `${y.toFixed(1)}%`);
+        });
+        btn.addEventListener("pointerleave", () => {
+          btn.style.removeProperty("--mx");
+          btn.style.removeProperty("--my");
+        });
+      });
+    }
+
+    function renderStep1(container) {
+      const windows = [
+        { ...DATE_WINDOWS.today, theme: "sphere-amber", slot: "c-slot-0" },
+        { ...DATE_WINDOWS.thisWeekend, theme: "sphere-iris", slot: "c-slot-1" },
+        { ...DATE_WINDOWS.nextWeekend, theme: "sphere-rose", slot: "c-slot-2" }
+      ];
+
+      container.innerHTML = `
+        <h1 class="font-sans text-3xl sm:text-4xl font-bold tracking-tight text-center text-ink mb-6 sm:mb-8">
+          Kada vyksi į miestą?
+        </h1>
+        <div class="constellation-wrap">
+          <svg class="constellation-orbit-svg" viewBox="0 0 380 360" fill="none" aria-hidden="true">
+            <path d="M125 145 Q 185 88, 255 96" stroke="rgba(255,255,255,0.92)" stroke-width="1.6" stroke-dasharray="2 5" stroke-linecap="round"/>
+            <path d="M118 228 Q 165 292, 240 282" stroke="rgba(255,255,255,0.92)" stroke-width="1.6" stroke-dasharray="2 5" stroke-linecap="round"/>
+            <path d="M302 146 Q 326 202, 294 242" stroke="rgba(255,255,255,0.85)" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <div class="constellation-3">
+            ${windows.map((w) => {
+              const active = state.dateKey === w.key;
+              return `
+                <div class="${w.slot} bubble-float">
+                  <button
+                    type="button"
+                    data-date-key="${w.key}"
+                    data-theme="${w.theme}"
+                    class="bubble-circle date-bubble ${w.theme} w-full px-3.5 ${active ? "is-selected" : ""}"
+                  >
+                    <span class="font-sans text-[17px] sm:text-lg font-semibold tracking-tight leading-tight">${w.label}</span>
+                    <span class="date-bubble-sub">${w.subtitle}</span>
+                  </button>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+
+      attachLiquidGlassSheen(container);
+
+      container.querySelectorAll("[data-date-key]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (state.isAnimating) return;
+          const key = btn.getAttribute("data-date-key");
+          const theme = btn.getAttribute("data-theme");
+          const w = DATE_WINDOWS[key];
+          state.dateKey = key;
+          flyBubbleToTrail(btn, w.label, 1, theme, () => {
+            state.step = 2;
+            renderWizardStep(true);
+          });
+        });
+      });
+    }
+
+    function renderStep2(container) {
+      const themes = ["sphere-amber", "sphere-iris", "sphere-teal", "sphere-rose"];
+      const offsets = ["", "c4-offset-down", "c4-offset-up", ""];
+
+      container.innerHTML = `
+        <h1 class="font-sans text-3xl sm:text-4xl font-bold tracking-tight text-center text-ink mb-6 sm:mb-8">
+          Ką nori veikti?
+        </h1>
+        <div class="constellation-wrap">
+          <div class="constellation-4">
+            ${ENERGY_OPTIONS.map((opt, idx) => {
+              const active = state.energy === opt.key;
+              const theme = themes[idx % themes.length];
+              return `
+                <div class="bubble-float ${offsets[idx]}">
+                  <button
+                    type="button"
+                    data-energy="${opt.key}"
+                    data-theme="${theme}"
+                    class="bubble-circle ${theme} w-full px-4 ${active ? "is-selected" : ""}"
+                  >
+                    <span class="font-sans text-[15px] sm:text-base font-semibold tracking-tight leading-snug">${opt.label}</span>
+                  </button>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+        <div class="mt-6 flex justify-center">
+          <button
+            type="button"
+            id="allEnergyBtn"
+            class="glass-pill px-5 py-2.5 rounded-full text-sm font-semibold text-ink hover:border-terracotta/50 hover:text-terracotta transition-all active:scale-95 ${
+              state.energy === "all" ? "!bg-ink !text-white !border-ink" : ""
+            }"
+          >
+            Visi tinka
+          </button>
+        </div>
+      `;
+
+      attachLiquidGlassSheen(container);
+
+      container.querySelectorAll("[data-energy]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (state.isAnimating) return;
+          const key = btn.getAttribute("data-energy");
+          const theme = btn.getAttribute("data-theme");
+          state.energy = key;
+          flyBubbleToTrail(btn, ENERGY_LABEL_MAP[key], 2, theme, () => {
+            state.step = 3;
+            renderWizardStep(true);
+          });
+        });
+      });
+
+      document.getElementById("allEnergyBtn").addEventListener("click", (e) => {
+        if (state.isAnimating) return;
+        state.energy = "all";
+        flyBubbleToTrail(e.currentTarget, "Visi tinka", 2, "sphere-iris", () => {
+          state.step = 3;
+          renderWizardStep(true);
+        });
+      });
+    }
+
+    function renderStep3(container) {
+      const items = [
+        { ...COMPANY_OPTIONS[0], theme: "sphere-teal", slot: "c-slot-0" },
+        { ...COMPANY_OPTIONS[1], theme: "sphere-amber", slot: "c-slot-1" },
+        { ...COMPANY_OPTIONS[2], theme: "sphere-rose", slot: "c-slot-2" }
+      ];
+
+      container.innerHTML = `
+        <h1 class="font-sans text-3xl sm:text-4xl font-bold tracking-tight text-center text-ink mb-6 sm:mb-8">
+          Su kuo?
+        </h1>
+        <div class="constellation-wrap">
+          <svg class="constellation-orbit-svg" viewBox="0 0 380 360" fill="none" aria-hidden="true">
+            <path d="M125 145 Q 185 88, 255 96" stroke="rgba(255,255,255,0.92)" stroke-width="1.6" stroke-dasharray="2 5" stroke-linecap="round"/>
+            <path d="M118 228 Q 165 292, 240 282" stroke="rgba(255,255,255,0.92)" stroke-width="1.6" stroke-dasharray="2 5" stroke-linecap="round"/>
+            <path d="M302 146 Q 326 202, 294 242" stroke="rgba(255,255,255,0.85)" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <div class="constellation-3">
+            ${items.map((opt) => {
+              const active = state.company === opt.key;
+              return `
+                <div class="${opt.slot} bubble-float">
+                  <button
+                    type="button"
+                    data-company="${opt.key}"
+                    class="bubble-circle ${opt.theme} w-full px-3.5 ${active ? "is-selected" : ""}"
+                  >
+                    <span class="font-sans text-[15px] sm:text-base font-semibold tracking-tight leading-snug">${opt.label}</span>
+                  </button>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+
+      attachLiquidGlassSheen(container);
+
+      container.querySelectorAll("[data-company]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (state.isAnimating) return;
+          state.company = btn.getAttribute("data-company");
+          runMergeBurstToResults(btn);
+        });
+      });
+    }
+
+    function renderWizardStep(withBloom = false) {
+      const container = document.getElementById("wizardContent");
+      updateDots();
+      updateHeader();
+      updateRings();
+
+      container.classList.remove("step-fade-out", "step-bloom-in");
+      if (state.step === 1) renderStep1(container);
+      else if (state.step === 2) renderStep2(container);
+      else renderStep3(container);
+
+      if (withBloom) {
+        void container.offsetWidth;
+        container.classList.add("step-bloom-in");
+      }
+    }
+
+    // =========================================================================
+    // 6. Render Results & Integrated Left-Side Tactile Orb Event Cards
+    // =========================================================================
+    function renderResultsList(prepareForBurst = false) {
+      const list = document.getElementById("eventsList");
+      const titleEl = document.getElementById("resultsTitle");
+      const countEl = document.getElementById("resultsCount");
+      const items = getFilteredEvents();
+
+      titleEl.textContent = state.view === "saved" ? "Išsaugoti" : "Rasta tau";
+      countEl.textContent = `${items.length} reng.`;
+      list.innerHTML = "";
+
+      if (items.length === 0) {
+        const emptyMsg = state.view === "saved"
+          ? "Kol kas neišsaugojai nė vieno renginio."
+          : "Šiai datai ir filtrams renginių nerasta.";
+        const emptyHint = state.view === "saved"
+          ? "Paspausk širdelę prie patikusio renginio, kad jis čia atsirastų."
+          : "Pabandyk pasirinkti kitą dieną arba „Visi tinka“.";
+
+        list.innerHTML = `
+          <div class="glass-pill rounded-3xl p-8 text-center">
+            <p class="font-serif text-2xl font-bold text-ink mb-2">${emptyMsg}</p>
+            <p class="text-sm text-muted mb-5">${emptyHint}</p>
+            <button
+              type="button"
+              id="emptyResetBtn"
+              class="px-5 py-2.5 rounded-full text-sm font-semibold bg-ink text-white hover:bg-terracotta transition-colors"
+            >
+              Rinktis iš naujo
+            </button>
+          </div>
+        `;
+        document.getElementById("emptyResetBtn").addEventListener("click", resetWizard);
+        return;
+      }
+
+      items.forEach(ev => {
+        const isSaved = state.savedIds.includes(ev.id);
+        const primaryMood = ENERGY_LABEL_MAP[ev.energy[0]] || "Renginys";
+        const orbTint = getOrbTintClass(ev.energy);
+
+        const row = document.createElement("div");
+        row.className = `event-row ${prepareForBurst ? "is-preparing" : "is-bloomed"}`;
+        row.innerHTML = `
+          <div class="card-orb-dock ${orbTint}" aria-label="${ev.dateText} ${ev.timeText}">
+            <span class="relative z-10 text-xs sm:text-[13px] font-bold leading-tight">${ev.orbDay}</span>
+            <span class="relative z-10 text-[11px] sm:text-xs font-medium opacity-90 leading-tight mt-0.5">${ev.orbTime}</span>
+          </div>
+
+          <article class="glass-event-card">
+            <div class="flex items-start justify-between gap-3 mb-2">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-ink/5 text-muted">
+                ${primaryMood}
+              </span>
+              <button
+                type="button"
+                data-save-id="${ev.id}"
+                class="shrink-0 w-9 h-9 rounded-full inline-flex items-center justify-center glass-pill hover:border-terracotta/50 transition-all active:scale-90"
+                aria-label="${isSaved ? "Pašalinti iš išsaugotų" : "Išsaugoti renginį"}"
+              >
+                <svg class="w-4 h-4 ${isSaved ? "text-terracotta fill-terracotta" : "text-muted"}" fill="${isSaved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
+                </svg>
+              </button>
+            </div>
+
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink leading-snug mb-1.5">
+              ${ev.title}
+            </h3>
+            <p class="text-sm text-muted leading-relaxed mb-3.5">
+              ${ev.description}
+            </p>
+
+            <div class="border-t border-ink/5 pt-3 space-y-1 text-xs sm:text-sm text-ink/85">
+              <div class="flex items-start gap-2">
+                <span class="text-terracotta font-bold">·</span>
+                <span>${ev.venue}</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="text-terracotta font-bold">·</span>
+                <span>Kaina: <strong class="font-semibold">${ev.price}</strong></span>
+              </div>
+              ${ev.url ? `
+                <div class="pt-1.5">
+                  <a
+                    href="${ev.url}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-xs font-semibold text-terracotta hover:text-terracotta-dark transition-colors"
+                  >
+                    <span>Plačiau / Bilietai</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              ` : ""}
+            </div>
+          </article>
+        `;
+
+        row.querySelector("[data-save-id]").addEventListener("click", () => toggleSave(ev.id));
+        list.appendChild(row);
+      });
+    }
+
+    // =========================================================================
+    // 7. Navigation & App Render
+    // =========================================================================
+    function render(withBloom = false) {
+      updateHeader();
+      updateRings();
+      renderSelectionTrail();
+
+      const wizardStage = document.getElementById("wizardStage");
+      const resultsStage = document.getElementById("resultsStage");
+
+      if (state.view === "wizard") {
+        wizardStage.classList.remove("hidden");
+        resultsStage.classList.add("hidden");
+        renderWizardStep(withBloom);
+      } else {
+        wizardStage.classList.add("hidden");
+        resultsStage.classList.remove("hidden");
+        renderResultsList(false);
+      }
+    }
+
+    function resetWizard() {
+      if (state.isAnimating) return;
+      state.view = "wizard";
+      state.step = 1;
+      state.dateKey = null;
+      state.energy = null;
+      state.company = null;
+      render(true);
+    }
+
+    document.getElementById("backBtn").addEventListener("click", () => {
+      if (state.isAnimating) return;
+      if (state.view === "saved") {
+        state.view = state.company ? "results" : "wizard";
+      } else if (state.view === "results") {
+        state.view = "wizard";
+        state.step = 3;
+      } else if (state.step > 1) {
+        state.step -= 1;
+      }
+      render(true);
+    });
+
+    document.getElementById("brandReset").addEventListener("click", resetWizard);
+    document.getElementById("restartBtn").addEventListener("click", resetWizard);
+
+    document.getElementById("savedToggleBtn").addEventListener("click", () => {
+      if (state.isAnimating) return;
+      if (state.view === "saved") {
+        state.view = state.company ? "results" : "wizard";
+      } else {
+        state.view = "saved";
+      }
+      render(true);
+    });
+
+    // Initial render + async fetch of live events.json
+    render(true);
+    loadLiveEvents();
+  </script>
+</body>
+</html>
