@@ -1,0 +1,935 @@
+{
+  "updatedAt": "2026-12-31T04:09:27.944Z",
+  "count": 44,
+  "events": [
+    {
+      "id": 247142906,
+      "title": "Vilnius, poezija, džiazas ir meilė. Naujametinė ekskursija",
+      "description": "Teminė naujametinė ekskursija po Vilnių.",
+      "dates": [
+        "2026-12-31"
+      ],
+      "dateText": "gr. 31 d.",
+      "orbDay": "31 d.",
+      "orbTime": "13:00",
+      "timeText": "13:00",
+      "venue": "Kita vieta Vilnius",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/vilnius-poezija-dziazas-ir-meile-naujametine-ekskursija/",
+      "energy": [
+        "suzinoti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    },
+    {
+      "id": 17315857,
+      "title": "Koncertų ciklas „Gruodžio susitikimai“",
+      "description": "Jaukus muzikinis vakaras metų pabaigoje.",
+      "dates": [
+        "2026-12-31"
+      ],
+      "dateText": "gr. 31 d.",
+      "orbDay": "31 d.",
+      "orbTime": "16:00",
+      "timeText": "16:00",
+      "venue": "Kita vieta Vilnius",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/koncertu-ciklas-gruodzio-susitikimai-2/",
+      "energy": [
+        "pabuti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    },
+    {
+      "id": 185669757,
+      "title": "Naujieji metai: „Čiurlionis in Glass“",
+      "description": "Meno ir muzikos renginys Nacionalinėje dailės galerijoje.",
+      "dates": [
+        "2026-12-31"
+      ],
+      "dateText": "gr. 31 d.",
+      "orbDay": "31 d.",
+      "orbTime": "16:00",
+      "timeText": "16:00",
+      "venue": "Nacionalinė Dailės Galerija (NDG)",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/naujieji-metai-ciurlionis-in-glass/",
+      "energy": [
+        "pabuti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    },
+    {
+      "id": 668188872,
+      "title": "Svaiginanti muzika naujiesiems!",
+      "description": "Šventinis koncertas Šv. Kotrynos bažnyčioje.",
+      "dates": [
+        "2026-12-31"
+      ],
+      "dateText": "gr. 31 d.",
+      "orbDay": "31 d.",
+      "orbTime": "17:00",
+      "timeText": "17:00",
+      "venue": "Šv. Kotrynos bažnyčia",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/svaiginanti-muzika-naujiesiems-4-2/",
+      "energy": [
+        "pabuti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    },
+    {
+      "id": 573254500,
+      "title": "Metų laikai",
+      "description": "Šventinis koncertų ciklas Valdovų rūmuose.",
+      "dates": [
+        "2026-12-31"
+      ],
+      "dateText": "gr. 31 d.",
+      "orbDay": "31 d.",
+      "orbTime": "17:00",
+      "timeText": "17:00",
+      "venue": "Valdovų rūmai",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/sventinis-koncertu-ciklas-kaledos-valdovu-rumuose-2-2-2-2/",
+      "energy": [
+        "pabuti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    },
+    {
+      "id": 148815587,
+      "title": "Oleg Surajev: Metų Stand Up",
+      "description": "Metų pabaigos stand-up comedy pasirodymas.",
+      "dates": [
+        "2026-12-31"
+      ],
+      "dateText": "gr. 31 d.",
+      "orbDay": "31 d.",
+      "orbTime": "17:00",
+      "timeText": "17:00",
+      "venue": "Kita vieta Vilnius",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/oleg-surajev-metu-stand-up-5-2-2/",
+      "energy": [
+        "prasiblaskyti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    },
+    {
+      "id": 303175545,
+      "title": "Antonio Vivaldi / Max Richter „Metų laikai“",
+      "description": "Klasikinės ir modernios klasikos muzikosinterpretacija.",
+      "dates": [
+        "2026-12-31"
+      ],
+      "dateText": "gr. 31 d.",
+      "orbDay": "31 d.",
+      "orbTime": "17:30",
+      "timeText": "17:30",
+      "venue": "Kita vieta Vilnius",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/antonio-vivaldi-max-richter-metu-laikai-5/",
+      "energy": [
+        "pabuti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    },
+    {
+      "id": 473836541,
+      "title": "Klasikinis baletas „Spragtukas“",
+      "description": "Kalėdinis baleto klasikos šedevras visai šeimai.",
+      "dates": [
+        "2026-12-31"
+      ],
+      "dateText": "gr. 31 d.",
+      "orbDay": "31 d.",
+      "orbTime": "18:00",
+      "timeText": "18:00",
+      "venue": "Compensa koncertų salė",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/klasikinis-baletas-spragtukas-9/",
+      "energy": [
+        "pabuti"
+      ],
+      "company": [
+        "vaikai",
+        "draugai"
+      ]
+    },
+    {
+      "id": 102624399,
+      "title": "Pramoginės retro muzikos programa „O buvo taip...“",
+      "description": "Nostalgiška retro muzikos programa naujųjų vakarą.",
+      "dates": [
+        "2026-12-31"
+      ],
+      "dateText": "gr. 31 d.",
+      "orbDay": "31 d.",
+      "orbTime": "18:00",
+      "timeText": "18:00",
+      "venue": "Kita vieta Vilnius",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/pramogines-retro-muzikos-programa-o-buvo-taip/",
+      "energy": [
+        "pabuti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    },
+    {
+      "id": 133456331,
+      "title": "„Twenty Fingers Quartet“: naujametinis koncertas Sapiegų rūmuose",
+      "description": "Styginio kvarteto naujametinis koncertas istorinėje erdvėje.",
+      "dates": [
+        "2026-12-31"
+      ],
+      "dateText": "gr. 31 d.",
+      "orbDay": "31 d.",
+      "orbTime": "18:00",
+      "timeText": "18:00",
+      "venue": "Kita vieta Vilnius",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/twenty-fingers-quartet-naujametinis-koncertas-sapiegu-rumuose/",
+      "energy": [
+        "pabuti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    },
+    {
+      "id": 6214720,
+      "title": "Stebuklų vakarai Čiurlionio namuose | Dmitry Mayboroda",
+      "description": "Kamerinės muzikos vakaras M. K. Čiurlionio namuose.",
+      "dates": [
+        "2026-12-31"
+      ],
+      "dateText": "gr. 31 d.",
+      "orbDay": "31 d.",
+      "orbTime": "18:00",
+      "timeText": "18:00",
+      "venue": "Kita vieta Vilnius",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/stebuklu-vakarai-ciurlionio-namuose-dmitry-mayboroda/",
+      "energy": [
+        "pabuti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    },
+    {
+      "id": 740265630,
+      "title": "Naujieji metai: „Siaurės pašvaistė“ – Rikke Sandberg",
+      "description": "Fortepijono muzikos recitalis naujųjų išvakarėse.",
+      "dates": [
+        "2026-12-31"
+      ],
+      "dateText": "gr. 31 d.",
+      "orbDay": "31 d.",
+      "orbTime": "18:00",
+      "timeText": "18:00",
+      "venue": "Kita vieta Vilnius",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/naujieji-metai-siaures-pasvaiste-rikke-sandberg-fortepijonas/",
+      "energy": [
+        "pabuti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    },
+    {
+      "id": 797602238,
+      "title": "Traviata",
+      "description": "Tradicinė Giuseppe Verdi opera LNOBT.",
+      "dates": [
+        "2026-12-31"
+      ],
+      "dateText": "gr. 31 d.",
+      "orbDay": "31 d.",
+      "orbTime": "18:30",
+      "timeText": "18:30",
+      "venue": "Lietuvos nacionalinis operos ir baleto teatras",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/traviata-2-2-2-2-2-2-2/",
+      "energy": [
+        "pabuti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    },
+    {
+      "id": 898801010,
+      "title": "Naujametinis koncertas: Petras Vyšniauskas ir Aleksandra Žvirblytė",
+      "description": "Šventinis naujametinis koncertas su žinomais atlikėjais.",
+      "dates": [
+        "2026-12-31"
+      ],
+      "dateText": "gr. 31 d.",
+      "orbDay": "31 d.",
+      "orbTime": "19:00",
+      "timeText": "19:00",
+      "venue": "Kita vieta Vilnius",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/naujametinis-koncertas-petras-vysniauskas-ir-aleksandra-zvirblyte/",
+      "energy": [
+        "pabuti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    },
+    {
+      "id": 99890861,
+      "title": "LVSO naujųjų metų koncertas: Diva in Rock",
+      "description": "Galingas simfoninio orkestro ir roko hitų vakarėlis.",
+      "dates": [
+        "2026-12-31"
+      ],
+      "dateText": "gr. 31 d.",
+      "orbDay": "31 d.",
+      "orbTime": "19:00",
+      "timeText": "19:00",
+      "venue": "LVSO koncertų salė",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/lvso-naujuju-metu-koncertas-diva-in-rock/",
+      "energy": [
+        "issikrauti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    },
+    {
+      "id": 769209385,
+      "title": "Naujametinis koncertas „Gruodžio susitikimai“",
+      "description": "Šventinis vakaro koncertas.",
+      "dates": [
+        "2026-12-31"
+      ],
+      "dateText": "gr. 31 d.",
+      "orbDay": "31 d.",
+      "orbTime": "19:00",
+      "timeText": "19:00",
+      "venue": "Kita vieta Vilnius",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/naujametinis-koncertas-gruodzio-susitikimai-2/",
+      "energy": [
+        "pabuti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    },
+    {
+      "id": 104474204,
+      "title": "Naujųjų sutikimas Alaus Namuose, gros Nėrius Pečiūra",
+      "description": "Gyvos muzikos vakaras su Nėriumi Pečiūra.",
+      "dates": [
+        "2026-12-31"
+      ],
+      "dateText": "gr. 31 d.",
+      "orbDay": "31 d.",
+      "orbTime": "20:00",
+      "timeText": "20:00",
+      "venue": "Alaus Namai",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/naujuju-sutikimas-alaus-namuose-gros-nerius-peciura/",
+      "energy": [
+        "issikrauti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    },
+    {
+      "id": 398767975,
+      "title": "Sodas 2027",
+      "description": "Naujametinis renginys kultūros erdvėje SODAS 2123.",
+      "dates": [
+        "2026-12-31"
+      ],
+      "dateText": "gr. 31 d.",
+      "orbDay": "31 d.",
+      "orbTime": "20:00",
+      "timeText": "20:00",
+      "venue": "SODAS 2123",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/sodas-2027/",
+      "energy": [
+        "issikrauti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    },
+    {
+      "id": 44233703,
+      "title": "Naujųjų metų pasimatymas su Erica Jennings ir Petru Geniušu",
+      "description": "Intymus dainininkės ir pianisto koncertas.",
+      "dates": [
+        "2026-12-31"
+      ],
+      "dateText": "gr. 31 d.",
+      "orbDay": "31 d.",
+      "orbTime": "20:00",
+      "timeText": "20:00",
+      "venue": "Kita vieta Vilnius",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/naujuju-metu-pasimatymas-su-erica-jennings-ir-petru-geniusu/",
+      "energy": [
+        "pabuti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    },
+    {
+      "id": 789033542,
+      "title": "Dainuojam Happy New Year | Karaoke + DJ Aleksas",
+      "description": "Karaoke ir šokiai Naujųjų metų naktį.",
+      "dates": [
+        "2026-12-31"
+      ],
+      "dateText": "gr. 31 d.",
+      "orbDay": "31 d.",
+      "orbTime": "20:00",
+      "timeText": "20:00",
+      "venue": "Line Up",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/dainuojam-happy-new-year-karaoke-dj-aleksas/",
+      "energy": [
+        "issikrauti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    },
+    {
+      "id": 18523544,
+      "title": "Naujųjų Metų koncertas Šlapelių muziejuje",
+      "description": "Kamerinis naujametinis koncertas muziejuje.",
+      "dates": [
+        "2026-12-31"
+      ],
+      "dateText": "gr. 31 d.",
+      "orbDay": "31 d.",
+      "orbTime": "20:00",
+      "timeText": "20:00",
+      "venue": "Kita vieta Vilnius",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/naujuju-metu-koncertas-slapeliu-muziejuje/",
+      "energy": [
+        "pabuti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    },
+    {
+      "id": 119342777,
+      "title": "Naujakas BIX bare",
+      "description": "Tradicinis Naujųjų sutikimas Bix bare.",
+      "dates": [
+        "2026-12-31"
+      ],
+      "dateText": "gr. 31 d.",
+      "orbDay": "31 d.",
+      "orbTime": "21:00",
+      "timeText": "21:00",
+      "venue": "Bix Baras",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/naujakas-bix-bare-2/",
+      "energy": [
+        "issikrauti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    },
+    {
+      "id": 617816266,
+      "title": "Poliarizuoti naujieji metai",
+      "description": "Šventinis vakaras Tamsta klube.",
+      "dates": [
+        "2026-12-31"
+      ],
+      "dateText": "gr. 31 d.",
+      "orbDay": "31 d.",
+      "orbTime": "22:00",
+      "timeText": "22:00",
+      "venue": "Tamsta Club",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/poliarizuoti-naujieji-metai-2/",
+      "energy": [
+        "issikrauti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    },
+    {
+      "id": 376411831,
+      "title": "Time Machine. Back to the 80s, 90s, 00s.",
+      "description": "Retro šokių vakarėlis Lofto menų fabrike.",
+      "dates": [
+        "2026-12-31"
+      ],
+      "dateText": "gr. 31 d.",
+      "orbDay": "31 d.",
+      "orbTime": "22:00",
+      "timeText": "22:00",
+      "venue": "LOFTAS, menų fabrikas",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/time-machine-back-to-the-80s-90s-00s/",
+      "energy": [
+        "issikrauti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    },
+    {
+      "id": 595460676,
+      "title": "Naujųjų metų sutikimas Katedros aikštėje",
+      "description": "Lauko renginys ir šventiniai fejerverkai mieste.",
+      "dates": [
+        "2026-12-31"
+      ],
+      "dateText": "gr. 31 d.",
+      "orbDay": "31 d.",
+      "orbTime": "22:00",
+      "timeText": "22:00",
+      "venue": "Katedros aikštė",
+      "price": "Nemokamai",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/naujuju-metu-sutikimas-katedros-aiksteje/",
+      "energy": [
+        "prasiblaskyti"
+      ],
+      "company": [
+        "draugai",
+        "vaikai"
+      ]
+    },
+    {
+      "id": 145478228,
+      "title": "Naujųjų metų rezoliucija ir 2026 metų apdovanojimai",
+      "description": "Linksmas humoristinis vakaras naujųjų naktį.",
+      "dates": [
+        "2026-12-31"
+      ],
+      "dateText": "gr. 31 d.",
+      "orbDay": "31 d.",
+      "orbTime": "22:00",
+      "timeText": "22:00",
+      "venue": "Kita vieta Vilnius",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/naujuju-metu-rezoliucija-ir-2026-metu-gandonu-apdovanojimai/",
+      "energy": [
+        "prasiblaskyti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    },
+    {
+      "id": 274212255,
+      "title": "Mums porą šampano pristato: Naujametinis Žiburys",
+      "description": "Šventinis renginys Halės turguje.",
+      "dates": [
+        "2026-12-31"
+      ],
+      "dateText": "gr. 31 d.",
+      "orbDay": "31 d.",
+      "orbTime": "23:00",
+      "timeText": "23:00",
+      "venue": "Halės turgus",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/mums-pora-sampano-pristato-naujametinis-ziburys/",
+      "energy": [
+        "issikrauti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    },
+    {
+      "id": 50159466,
+      "title": "Draugai Draugams NYE: Kamma & Masalo, Mésh Live",
+      "description": "Elektroninės muzikos naujametinis vakarėlis.",
+      "dates": [
+        "2026-12-31"
+      ],
+      "dateText": "gr. 31 d.",
+      "orbDay": "31 d.",
+      "orbTime": "23:00",
+      "timeText": "23:00",
+      "venue": "Kita vieta Vilnius",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/draugai-draugams-nye-kamma-masalo-mesh-live/",
+      "energy": [
+        "issikrauti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    },
+    {
+      "id": 300950024,
+      "title": "Kita stotelė: 2027",
+      "description": "Vakarėlis klube Peronas.",
+      "dates": [
+        "2026-12-31"
+      ],
+      "dateText": "gr. 31 d.",
+      "orbDay": "31 d.",
+      "orbTime": "23:55",
+      "timeText": "23:55",
+      "venue": "Peronas",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/kita-stotele-2027/",
+      "energy": [
+        "issikrauti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    },
+    {
+      "id": 224741673,
+      "title": "Galore 2027 :: Danielle, Massimiliano Pagliara & more",
+      "description": "Naktinis elektroninės muzikos renginys 1986 gallery.",
+      "dates": [
+        "2026-12-31"
+      ],
+      "dateText": "gr. 31 d.",
+      "orbDay": "31 d.",
+      "orbTime": "23:59",
+      "timeText": "23:59",
+      "venue": "1986_gallery_",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/galore-2027-danielle-massimiliano-pagliara-more/",
+      "energy": [
+        "issikrauti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    },
+    {
+      "id": 223038475,
+      "title": "NYE 2027",
+      "description": "Naujųjų metų sutikimas baras Briusly.",
+      "dates": [
+        "2026-12-31"
+      ],
+      "dateText": "gr. 31 d.",
+      "orbDay": "31 d.",
+      "orbTime": "23:59",
+      "timeText": "23:59",
+      "venue": "Briusly",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/nye-2027/",
+      "energy": [
+        "issikrauti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    },
+    {
+      "id": 149123233,
+      "title": "Kalėdinė comedy ekskursija su busu",
+      "description": "Nuotaikinga komiška ekskursija autobusu po Vilnių.",
+      "dates": [
+        "2027-01-01"
+      ],
+      "dateText": "sau. 1 d.",
+      "orbDay": "1 d.",
+      "orbTime": "14:00",
+      "timeText": "14:00",
+      "venue": "Kita vieta Vilnius",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/kaledine-comedy-ekskursija-su-busu-2-2/",
+      "energy": [
+        "prasiblaskyti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    },
+    {
+      "id": 741392277,
+      "title": "Lietuvos vėliavos diena Gedimino pilies bokšte",
+      "description": "Tradicinis minėjimas Gedimino pilies bokšte.",
+      "dates": [
+        "2027-01-01"
+      ],
+      "dateText": "sau. 1 d.",
+      "orbDay": "1 d.",
+      "orbTime": "14:00",
+      "timeText": "14:00",
+      "venue": "Kita vieta Vilnius",
+      "price": "Nemokamai",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/lietuvos-veliavos-diena-gedimino-pilies-bokste/",
+      "energy": [
+        "suzinoti"
+      ],
+      "company": [
+        "vienas",
+        "draugai",
+        "vaikai"
+      ]
+    },
+    {
+      "id": 512294816,
+      "title": "Jurga | Spindintys naujųjų sodai",
+      "description": "Jurgos koncertas Šv. Kotrynos bažnyčioje.",
+      "dates": [
+        "2027-01-01"
+      ],
+      "dateText": "sau. 1 d.",
+      "orbDay": "1 d.",
+      "orbTime": "17:00",
+      "timeText": "17:00",
+      "venue": "Šv. Kotrynos bažnyčia",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/jurga-spindintys-naujuju-sodai/",
+      "energy": [
+        "pabuti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    },
+    {
+      "id": 288651041,
+      "title": "Klasikinis baletas „Spragtukas“",
+      "description": "Kalėdinis baleto spektaklis Compensa salėje.",
+      "dates": [
+        "2027-01-01"
+      ],
+      "dateText": "sau. 1 d.",
+      "orbDay": "1 d.",
+      "orbTime": "18:00",
+      "timeText": "18:00",
+      "venue": "Compensa koncertų salė",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/klasikinis-baletas-spragtukas-8/",
+      "energy": [
+        "pabuti"
+      ],
+      "company": [
+        "vaikai",
+        "draugai"
+      ]
+    },
+    {
+      "id": 694774581,
+      "title": "Oleg Surajev Metu Stand Up",
+      "description": "Humoro pasirodymas naujųjų pirma dieną.",
+      "dates": [
+        "2027-01-01"
+      ],
+      "dateText": "sau. 1 d.",
+      "orbDay": "1 d.",
+      "orbTime": "20:00",
+      "timeText": "20:00",
+      "venue": "Kita vieta Vilnius",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/oleg-surajev-metu-stand-up-5-2-2-2/",
+      "energy": [
+        "prasiblaskyti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    },
+    {
+      "id": 805929352,
+      "title": "Garino",
+      "description": "Vakaro renginys baras Peronas.",
+      "dates": [
+        "2027-01-01"
+      ],
+      "dateText": "sau. 1 d.",
+      "orbDay": "1 d.",
+      "orbTime": "22:00",
+      "timeText": "22:00",
+      "venue": "Peronas",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/garino-2/",
+      "energy": [
+        "issikrauti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    },
+    {
+      "id": 98790376,
+      "title": "Kalėdinė comedy ekskursija su busu",
+      "description": "Nuotaikinga ekskursija autobusu po Vilnių.",
+      "dates": [
+        "2027-01-02"
+      ],
+      "dateText": "sau. 2 d.",
+      "orbDay": "2 d.",
+      "orbTime": "14:00",
+      "timeText": "14:00",
+      "venue": "Kita vieta Vilnius",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/kaledine-comedy-ekskursija-su-busu-2-2-2/",
+      "energy": [
+        "prasiblaskyti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    },
+    {
+      "id": 268882057,
+      "title": "Traviata",
+      "description": "Operos spektaklis LNOBT.",
+      "dates": [
+        "2027-01-02"
+      ],
+      "dateText": "sau. 2 d.",
+      "orbDay": "2 d.",
+      "orbTime": "18:30",
+      "timeText": "18:30",
+      "venue": "Lietuvos nacionalinis operos ir baleto teatras",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/traviata-2-2-2-2/",
+      "energy": [
+        "pabuti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    },
+    {
+      "id": 523908204,
+      "title": "Rūta MUR acoustic | Saugok savo širdį",
+      "description": "Akustinis Rūtos MUR koncertas Šv. Kotrynos bažnyčioje.",
+      "dates": [
+        "2027-01-02"
+      ],
+      "dateText": "sau. 2 d.",
+      "orbDay": "2 d.",
+      "orbTime": "20:00",
+      "timeText": "20:00",
+      "venue": "Šv. Kotrynos bažnyčia",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/ruta-mur-acoustic-saugok-savo-sirdi/",
+      "energy": [
+        "pabuti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    },
+    {
+      "id": 677996962,
+      "title": "Oleg Surajev Metu Stand Up",
+      "description": "Stand-up comedy pasirodymas Vilniuje.",
+      "dates": [
+        "2027-01-02"
+      ],
+      "dateText": "sau. 2 d.",
+      "orbDay": "2 d.",
+      "orbTime": "20:00",
+      "timeText": "20:00",
+      "venue": "Kita vieta Vilnius",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/oleg-surajev-metu-stand-up-5-2-2-2-2/",
+      "energy": [
+        "prasiblaskyti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    },
+    {
+      "id": 714315445,
+      "title": "Antikvariniai Kašpirovskio Dantys | Pirmoji vakarienė",
+      "description": "Nuotaikingas grupuotės koncertas Tamsta klube.",
+      "dates": [
+        "2027-01-02"
+      ],
+      "dateText": "sau. 2 d.",
+      "orbDay": "2 d.",
+      "orbTime": "20:00",
+      "timeText": "20:00",
+      "venue": "Tamsta Club",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/paskutiniai-bilietai-antikvariniai-kaspirovskio-dantys-pirmoji-vakariene/",
+      "energy": [
+        "issikrauti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    },
+    {
+      "id": 53726682,
+      "title": "Swingin’ Pines",
+      "description": "Džiazo muzikos vakaras Jazz Cellar 11.",
+      "dates": [
+        "2027-01-02"
+      ],
+      "dateText": "sau. 2 d.",
+      "orbDay": "2 d.",
+      "orbTime": "20:30",
+      "timeText": "20:30",
+      "venue": "Jazz Cellar 11",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/swingin-pines/",
+      "energy": [
+        "pabuti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    },
+    {
+      "id": 634359976,
+      "title": "Aleksandro Makejevo koncertas Alaus Namuose!",
+      "description": "Bardų ir roko muzikos vakaras su Aleksandru Makejevu.",
+      "dates": [
+        "2027-01-02"
+      ],
+      "dateText": "sau. 2 d.",
+      "orbDay": "2 d.",
+      "orbTime": "21:00",
+      "timeText": "21:00",
+      "venue": "Alaus Namai",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/aleksandro-makejevo-koncertas-alaus-namuose-5/",
+      "energy": [
+        "issikrauti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    }
+  ]
+}
