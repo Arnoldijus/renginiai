@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2027-01-01T04:27:45.366Z",
-  "count": 20,
+  "updatedAt": "2027-01-01T19:11:33.910Z",
+  "count": 21,
   "events": [
     {
       "id": 149123233,
       "title": "KALĖDINĖ COMEDY EKSKURSIJA SU BUSU",
-      "description": "Nuotaikinga ir linksma kalėdinė comedy ekskursija autobusu po Vilnių.",
+      "description": "Nuotaikinga komiška ekskursija autobusu po Vilnių.",
       "dates": [
         "2027-01-01",
         "2027-01-02"
@@ -21,14 +21,13 @@
         "prasiblaskyti"
       ],
       "company": [
-        "draugai",
-        "vienas"
+        "draugai"
       ]
     },
     {
       "id": 741392277,
       "title": "Lietuvos vėliavos diena Gedimino pilies bokšte",
-      "description": "Tradicinis Lietuvos vėliavos dienos minėjimas Gedimino pilies bokšte.",
+      "description": "Minėjimo renginys Gedimino pilies bokšte.",
       "dates": [
         "2027-01-01"
       ],
@@ -50,7 +49,7 @@
     {
       "id": 512294816,
       "title": "JURGA | SPINDINTYS NAUJŲJŲ SODAI",
-      "description": "Jurgos atliktas koncertas „Spindintys naujųjų sodai“ Šv. Kotrynos bažnyčioje.",
+      "description": "Atlikėjos Jurgos koncertas Šv. Kotrynos bažnyčioje.",
       "dates": [
         "2027-01-01"
       ],
@@ -62,17 +61,16 @@
       "price": "Nenurodyta",
       "url": "https://www.mzirafos.lt/renginiai/vilniuje/jurga-spindintys-naujuju-sodai/",
       "energy": [
-        "prasiblaskyti"
+        "pabuti"
       ],
       "company": [
-        "draugai",
-        "vienas"
+        "draugai"
       ]
     },
     {
       "id": 288651041,
       "title": "Klasikinis baletas „Spragtukas“",
-      "description": "Magiemiškas ir visiems žinomas klasikinis baletas „Spragtukas“.",
+      "description": "Kalėdinė klasikinio baleto pasaka Compensa salėje.",
       "dates": [
         "2027-01-01"
       ],
@@ -87,14 +85,14 @@
         "pabuti"
       ],
       "company": [
-        "vaikai",
-        "draugai"
+        "draugai",
+        "vaikai"
       ]
     },
     {
       "id": 694774581,
       "title": "Oleg Surajev Metu Stand Up",
-      "description": "Olego Surajevo stand-up comedy pasirodymas.",
+      "description": "Stand-up comedy pasirodymas su Olegu Surajevu.",
       "dates": [
         "2027-01-01",
         "2027-01-02",
@@ -117,7 +115,7 @@
     {
       "id": 805929352,
       "title": "Garino",
-      "description": "Vakaro renginys „Peronas“ baro erdvėje.",
+      "description": "Vakaro renginys baras Peronas.",
       "dates": [
         "2027-01-01"
       ],
@@ -159,7 +157,7 @@
     {
       "id": 268882057,
       "title": "Traviata",
-      "description": "Garsioji Dž. Verdžio opera „Traviata“ LNOBT scenoje.",
+      "description": "Operos pasirodymas LNOBT.",
       "dates": [
         "2027-01-02",
         "2027-01-03"
@@ -175,8 +173,7 @@
         "pabuti"
       ],
       "company": [
-        "draugai",
-        "vienas"
+        "draugai"
       ]
     },
     {
@@ -203,7 +200,7 @@
     {
       "id": 523908204,
       "title": "Rūta MUR acoustic | Saugok savo širdį",
-      "description": "Jaukus akustinis Rūtos MUR koncertas Šv. Kotrynos bažnyčioje.",
+      "description": "Akustinis Rūtos MUR koncertas Šv. Kotrynos bažnyčioje.",
       "dates": [
         "2027-01-02"
       ],
@@ -215,11 +212,10 @@
       "price": "Nenurodyta",
       "url": "https://www.mzirafos.lt/renginiai/vilniuje/ruta-mur-acoustic-saugok-savo-sirdi/",
       "energy": [
-        "prasiblaskyti"
+        "pabuti"
       ],
       "company": [
-        "draugai",
-        "vienas"
+        "draugai"
       ]
     },
     {
@@ -246,7 +242,7 @@
     {
       "id": 714315445,
       "title": "Antikvariniai Kašpirovskio Dantys | Pirmoji vakarienė",
-      "description": "Energingas grupės „Antikvariniai Kašpirovskio dantys“ koncertas „Tamsta Club“.",
+      "description": "Grupės „Antikvariniai Kašpirovskio dantys“ koncertas Tamsta Club.",
       "dates": [
         "2027-01-02"
       ],
@@ -267,7 +263,7 @@
     {
       "id": 53726682,
       "title": "Swingin’ Pines",
-      "description": "Džiazo ir swing muzikos vakaras „Jazz Cellar 11“ klubas.",
+      "description": "Džiazo muzikos vakaras Jazz Cellar 11.",
       "dates": [
         "2027-01-02"
       ],
@@ -279,7 +275,7 @@
       "price": "Nenurodyta",
       "url": "https://www.mzirafos.lt/renginiai/vilniuje/swingin-pines/",
       "energy": [
-        "prasiblaskyti"
+        "pabuti"
       ],
       "company": [
         "draugai"
@@ -288,7 +284,7 @@
     {
       "id": 634359976,
       "title": "Aleksandro Makejevo koncertas Alaus Namuose!",
-      "description": "Aleksandro Makejevo autorinės kūrybos gyvo garso koncertas.",
+      "description": "Gyvos muzikos vakaras Alaus Namuose.",
       "dates": [
         "2027-01-02"
       ],
@@ -330,7 +326,7 @@
     {
       "id": 378308964,
       "title": "Šiuolaikinė muzika fortepijonu, Joris Sodeika",
-      "description": "Jorio Sodeikos atliekamos šiuolaikinės muzikos fortepijonu pasirodymas.",
+      "description": "Fortepijoninės muzikos koncertas.",
       "dates": [
         "2027-01-03"
       ],
@@ -352,7 +348,7 @@
     {
       "id": 23657948,
       "title": "BETLIEJAUS ŽVAIGŽDĖ. NAUJAMETINIS KONFETI",
-      "description": "Šventinis naujametinis renginys visai šeimai.",
+      "description": "Šventinis naujametinis renginys šeimoms ir vaikams.",
       "dates": [
         "2027-01-03"
       ],
@@ -367,8 +363,7 @@
         "pabuti"
       ],
       "company": [
-        "vaikai",
-        "draugai"
+        "vaikai"
       ]
     },
     {
@@ -395,7 +390,7 @@
     {
       "id": 238776619,
       "title": "Don Cherry - genijaus ieškojimai ir atradimai | įrašų perklausa",
-      "description": "Džiazo legendos Don Cherry įrašų perklausos vakarėlis.",
+      "description": "Muzikinė įrašų perklausa Muzikos Magijos klube.",
       "dates": [
         "2027-01-03"
       ],
@@ -415,9 +410,30 @@
       ]
     },
     {
+      "id": 80770574,
+      "title": "NIJOLĖ NARMONTAITĖ IR ARNAS ŠVILPAUSKAS 'MADINGA PORA'",
+      "description": "Aktorių pasirodymas Compensa salėje.",
+      "dates": [
+        "2027-01-03"
+      ],
+      "dateText": "sau. 3 d.",
+      "orbDay": "3 d.",
+      "orbTime": "16:00",
+      "timeText": "16:00",
+      "venue": "Compensa koncertų salė",
+      "price": "Nenurodyta",
+      "url": "https://www.mzirafos.lt/renginiai/vilniuje/nijole-narmontaite-ir-arnas-svilpauskas-madinga-pora-3/",
+      "energy": [
+        "prasiblaskyti"
+      ],
+      "company": [
+        "draugai"
+      ]
+    },
+    {
       "id": 197237107,
       "title": "Č. Gabalis ir PELENAI | Geriausi autoriniai ir BRYAN ADAMS hitai",
-      "description": "Grupės „Pelenai“ ir Česlovo Gabalio roko hitų koncertas.",
+      "description": "Gimtadienio ar teminis koncertas Šv. Kotrynos bažnyčioje.",
       "dates": [
         "2027-01-03"
       ],
@@ -429,8 +445,7 @@
       "price": "Nenurodyta",
       "url": "https://www.mzirafos.lt/renginiai/vilniuje/c-gabalis-ir-pelenai-geriausi-autoriniai-ir-bryan-adams-hitai/",
       "energy": [
-        "issikrauti",
-        "prasiblaskyti"
+        "issikrauti"
       ],
       "company": [
         "draugai"
